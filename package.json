@@ -1,0 +1,11 @@
+{
+  "name": "devcollab",
+  "version": "1.0.0",
+  "description": "AI code review app using Claude",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Sparsh Gupta",
+  "license": "MIT"
+}

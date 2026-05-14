@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevCollab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p>AI Code Review Assistant</p>
+      <h1>DevCollab</h1>
+    </header>
+
+    <section class="controls">
+      <select id="language">
+        <option value="javascript">JavaScript</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+      </select>
+
+      <select id="reviewType">
+        <option value="Interview-ready review">Interview-ready Review</option>
+        <option value="Bug review">Bug Review</option>
+        <option value="Beginner explanation">Beginner Explanation</option>
+      </select>
+
+      <button id="reviewButton">Review Code</button>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panelHeader">
+          <h2>Your Code</h2>
+          <button id="sampleButton">Load Sample</button>
+        </div>
+        <textarea id="codeInput"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panelHeader">
+          <h2>AI Review</h2>
+          <button id="copyButton">Copy</button>
+        </div>
+        <pre id="reviewOutput">Paste your code and click Review Code.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

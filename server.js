@@ -2,7 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const API_KEY = process.env.GEMINI_API_KEY;
 
 function sendJson(res, status, data) {

@@ -13,11 +13,11 @@ DevCollab brings code review, sandbox execution and developer learning resources
 
 ## Stack
 
-Next.js App Router, TypeScript, React, Redux Toolkit, Framer Motion, Tailwind CSS, Monaco Editor, Zod and Lucide React.
+Next.js 16 App Router, TypeScript, React 19.2, Redux Toolkit, Framer Motion, Tailwind CSS, Monaco Editor, Zod and Lucide React.
 
 ## Local development
 
-Requirements: Node.js 20.9+.
+Requirements: Node.js 20.9+ (Next.js 16).
 
 ```bash
 npm install

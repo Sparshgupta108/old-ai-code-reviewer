@@ -7,7 +7,7 @@ DevCollab brings code review, sandbox execution and developer learning resources
 - **Overview:** product dashboard and quick actions.
 - **Code Studio:** Monaco editor, JavaScript/Python/Java/C++ starter templates, AI review modes and custom test cases.
 - **AI Review:** Gemini-powered summary, bug and edge-case review, complexity notes, improvement guidance and suggested corrected code.
-- **Test Lab:** server-side execution proxy to Piston with stdin/stdout/stderr, compilation output and expected-output comparison.
+- **Test Lab:** server-side execution through the Wandbox sandbox with stdin/stdout/stderr, compilation output and expected-output comparison.
 - **Learning Hub:** searchable and filterable tutorials, practice links and official documentation across frontend, backend, DSA, databases, CS fundamentals, DevOps and security.
 - **Progress controls:** mark resources complete and bookmark resources during the current browser session.
 
@@ -30,7 +30,7 @@ Open http://localhost:3000.
 ## Environment variables
 
 - `GEMINI_API_KEY`: server-only Gemini API key used by `/api/review`.
-- `PISTON_API_URL` (optional): override the Piston execution endpoint. Defaults to the public Piston API.
+- `WANDBOX_API_URL` (optional): override the Wandbox API base URL. Defaults to `https://wandbox.org/api`.
 
 Never prefix secrets with `NEXT_PUBLIC_`. Do not commit `.env.local`.
 
@@ -42,7 +42,7 @@ npm run build
 npm start
 ```
 
-For Render, create a **Web Service** connected to this repository and select branch `nextjs-devcollab-v3` until the migration PR is reviewed and merged.
+For Render, create a **Web Service** connected to this repository and select the `main` branch.
 
 - Runtime: Node
 - Build command: `npm install && npm run build`
@@ -63,4 +63,4 @@ Execution is performed by an external sandbox provider. User code and test input
 
 ## Important deployment note
 
-The existing Vite deployment is not changed by this branch. Review and merge the migration PR only after the production build and API behavior have been tested. Configure the same Gemini API key on the new Render service.
+The Next.js migration and subsequent API compatibility fixes are on `main`. Configure `GEMINI_API_KEY` on the Render service and redeploy after pulling the latest commit.

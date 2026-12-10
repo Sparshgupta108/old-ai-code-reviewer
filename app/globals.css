@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{color-scheme:dark;--bg:#090c13;--panel:#101621;--panel2:#131c29;--line:#202b3b;--muted:#8b98aa;--text:#edf2fa;--purple:#9b8cff;--cyan:#78d9e8;--green:#76d8ad;--amber:#f1c477}
+:root{--font-geist-sans:Inter,ui-sans-serif,system-ui,sans-serif;--font-geist-mono:"SFMono-Regular",Consolas,monospace;color-scheme:dark;--bg:#090c13;--panel:#101621;--panel2:#131c29;--line:#202b3b;--muted:#8b98aa;--text:#edf2fa;--purple:#9b8cff;--cyan:#78d9e8;--green:#76d8ad;--amber:#f1c477}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-geist-sans),sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:inherit;text-decoration:none}::selection{background:#7766d966}
 .app-shell{min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#5144a31a,transparent 38%),radial-gradient(ellipse at 10% 70%,#267e8c0b,transparent 35%),var(--bg)}
 .sidebar{width:252px;position:fixed;inset:0 auto 0 0;background:#0c111a;border-right:1px solid #1d2735;padding:27px 17px 18px;display:flex;flex-direction:column;z-index:30}

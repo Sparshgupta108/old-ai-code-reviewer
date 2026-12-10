@@ -7,7 +7,7 @@ import {
   Github, Layers3, LoaderCircle, Menu, Moon, PanelLeftClose, Play, ScanSearch,
   ShieldCheck, Sparkles, WandSparkles, X, Zap
 } from "lucide-react";
-import { addTestCase, clearExecution, clearReview, executeCode, loadSample, removeTestCase, setCode, setLanguage, setReviewType, submitReview, updateTestCase } from "./store";
+import { addTestCase, clearReview, executeCode, loadSample, removeTestCase, setCode, setLanguage, setReviewType, submitReview, updateTestCase } from "./store";
 
 const fadeUp = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } };
 

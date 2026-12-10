@@ -4,6 +4,7 @@ const path = require("path");
 
 const PORT = process.env.PORT || 3001;
 const API_KEY = process.env.GEMINI_API_KEY;
+const DIST_DIR = path.join(__dirname, "dist");
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
@@ -28,26 +29,42 @@ function readBody(req) {
 }
 
 function serveFile(req, res) {
-  let filePath = req.url === "/" ? "index.html" : req.url.slice(1);
-  filePath = path.join(__dirname, filePath);
+  const requestedPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  const safePath = requestedPath === "/" ? "/index.html" : requestedPath;
+  const filePath = path.resolve(DIST_DIR, "." + safePath);
+
+  if (!filePath.startsWith(DIST_DIR + path.sep) && filePath !== path.join(DIST_DIR, "index.html")) {
+    res.writeHead(403);
+    res.end("Forbidden");
+    return;
+  }
 
   fs.readFile(filePath, function (error, content) {
     if (error) {
-      res.writeHead(404);
-      res.end("File not found");
+      fs.readFile(path.join(DIST_DIR, "index.html"), function (fallbackError, fallbackContent) {
+        if (fallbackError) {
+          res.writeHead(404);
+          res.end("Frontend build not found. Run npm run build first.");
+          return;
+        }
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        res.end(fallbackContent);
+      });
       return;
     }
 
     const ext = path.extname(filePath);
-
     const types = {
-      ".html": "text/html",
-      ".css": "text/css",
-      ".js": "text/javascript"
+      ".html": "text/html; charset=utf-8",
+      ".css": "text/css; charset=utf-8",
+      ".js": "text/javascript; charset=utf-8",
+      ".svg": "image/svg+xml",
+      ".json": "application/json"
     };
 
     res.writeHead(200, {
-      "Content-Type": types[ext] || "text/plain"
+      "Content-Type": types[ext] || "application/octet-stream",
+      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=31536000, immutable"
     });
 
     res.end(content);
@@ -140,5 +157,5 @@ const server = http.createServer(function (req, res) {
 });
 
 server.listen(PORT, function () {
-  console.log("DevCollab running at http://localhost:3001");
+  console.log("DevCollab running at http://localhost:" + PORT);
 });

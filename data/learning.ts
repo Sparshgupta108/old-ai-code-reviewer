@@ -1,0 +1,22 @@
+export type Resource = { title: string; description: string; href: string; type: "Docs" | "Tutorial" | "Practice"; level: string; category: string };
+export const resources: Resource[] = [
+{title:"Next.js App Router",description:"Build full-stack React applications with layouts, routing, server components and route handlers.",href:"https://nextjs.org/docs/app",type:"Docs",level:"Intermediate",category:"Frontend"},
+{title:"React Learn",description:"Learn components, props, state, events, effects and sharing state.",href:"https://react.dev/learn",type:"Tutorial",level:"Beginner",category:"Frontend"},
+{title:"TypeScript Handbook",description:"Understand types, narrowing, generics, functions and everyday TypeScript.",href:"https://www.typescriptlang.org/docs/handbook/intro.html",type:"Docs",level:"Beginner",category:"Frontend"},
+{title:"Redux Toolkit Essentials",description:"Learn slices, reducers, async logic and predictable application state.",href:"https://redux.js.org/tutorials/essentials/part-1-overview-concepts",type:"Tutorial",level:"Intermediate",category:"Frontend"},
+{title:"Motion for React",description:"Add expressive transitions, gestures, layout animations and scroll effects.",href:"https://motion.dev/docs/react",type:"Docs",level:"Intermediate",category:"Frontend"},
+{title:"MDN Web Docs",description:"A trusted reference for HTML, CSS, JavaScript and browser APIs.",href:"https://developer.mozilla.org/en-US/docs/Web",type:"Docs",level:"All levels",category:"Frontend"},
+{title:"Python Tutorial",description:"Start with Python syntax, control flow, data structures and modules.",href:"https://docs.python.org/3/tutorial/",type:"Tutorial",level:"Beginner",category:"Programming"},
+{title:"DSA in Python",description:"Practice arrays, strings, hashing, recursion, trees, graphs and dynamic programming.",href:"https://www.geeksforgeeks.org/python/dsa-in-python-online-course-for-beginners/",type:"Practice",level:"Beginner → Advanced",category:"DSA"},
+{title:"LeetCode",description:"Build consistency with curated coding interview problems and contests.",href:"https://leetcode.com/problemset/",type:"Practice",level:"All levels",category:"DSA"},
+{title:"Node.js Learn",description:"Explore asynchronous JavaScript, modules, HTTP, streams and testing.",href:"https://nodejs.org/en/learn",type:"Tutorial",level:"Intermediate",category:"Backend"},
+{title:"PostgreSQL Tutorial",description:"Learn relational data, SQL queries, joins, indexes and transactions.",href:"https://www.postgresql.org/docs/current/tutorial.html",type:"Tutorial",level:"Beginner",category:"Database"},
+{title:"MongoDB University",description:"Learn document databases, schema design and aggregation pipelines.",href:"https://learn.mongodb.com/",type:"Tutorial",level:"Beginner",category:"Database"},
+{title:"Git Book",description:"Understand version control, branches, merges and collaboration workflows.",href:"https://git-scm.com/book/en/v2",type:"Docs",level:"Beginner",category:"Engineering"},
+{title:"Docker Get Started",description:"Containerize applications and learn images, containers and compose.",href:"https://docs.docker.com/get-started/",type:"Tutorial",level:"Intermediate",category:"Cloud & DevOps"},
+{title:"Playwright",description:"Write reliable end-to-end tests for modern web applications.",href:"https://playwright.dev/docs/intro",type:"Docs",level:"Intermediate",category:"Engineering"},
+{title:"OWASP Top 10",description:"Understand common web application security risks and safer design practices.",href:"https://owasp.org/www-project-top-ten/",type:"Docs",level:"Intermediate",category:"Security"},
+{title:"Operating Systems",description:"Study processes, threads, scheduling, memory and synchronization.",href:"https://pages.cs.wisc.edu/~remzi/OSTEP/",type:"Tutorial",level:"Intermediate",category:"CS Fundamentals"},
+{title:"Computer Networking",description:"Learn networking concepts, HTTP, DNS, TCP/IP and practical protocols.",href:"https://developer.mozilla.org/en-US/docs/Web/HTTP",type:"Docs",level:"Beginner",category:"CS Fundamentals"}
+];
+export const categories = ["All","Frontend","Backend","Programming","DSA","Database","CS Fundamentals","Engineering","Cloud & DevOps","Security"];

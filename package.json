@@ -1,26 +1,36 @@
 {
   "name": "devcollab",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "DevCollab AI code review workspace",
-  "main": "server.js",
+  "description": "DevCollab — AI-powered developer workspace and learning hub",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "start": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
     "@reduxjs/toolkit": "^2.5.0",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-redux": "^9.2.0"
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-redux": "^9.2.0",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.7"
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2"
   },
   "author": "Sparsh Gupta",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }
